@@ -3594,11 +3594,7 @@ ROCKETGPU_HD void CopyCarWorldRow(T& dst, const T& src) {
     if (&dst == &src) {
         return;
     }
-#if defined(__CUDA_ARCH__)
-    memcpy(__builtin_assume_aligned(&dst, 16), __builtin_assume_aligned(&src, 16), sizeof(T));
-#else
     memcpy(&dst, &src, sizeof(T));
-#endif
 }
 
 ROCKETGPU_HD void MoveCarWorldRowsDown(const WorldSolverScratchRows& rows, bool move_split, int split_dst,
